@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STYLES — Tienda de Moda</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">STYLES</a>
+      <div class="d-flex align-items-center gap-2 d-lg-none">
+        <a href="#" class="open-cart-btn position-relative" style="color:var(--clr-black);font-size:18px">
+          <i class="bi bi-bag"></i>
+          <span class="cart-badge cart-count" style="display:none">0</span>
+        </a>
+        <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link  active" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="shop.html">Tienda</a></li>
+        </ul>
+        <div class="navbar-icons d-flex align-items-center flex-wrap gap-1 mt-2 mt-lg-0">
+          <a href="shop.html" title="Buscar"><i class="bi bi-search"></i></a>
+          <a href="login.html" title="Mi cuenta" class="nav-login-link"><i class="bi bi-person"></i></a>
+          <span class="nav-user-menu" style="display:none">
+            <a href="#" title="Mi cuenta" data-bs-toggle="dropdown"><i class="bi bi-person-fill"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm" style="font-size:12px;min-width:180px">
+              <li><span class="dropdown-item-text user-name-label fw-semibold" style="font-size:13px"></span></li>
+              <li><hr class="dropdown-divider my-1"></li>
+              <li><a class="dropdown-item" href="#">Mis pedidos</a></li>
+              <li><a class="dropdown-item" href="dashboard.html">Panel de administración</a></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logoutUser()">Cerrar sesión</a></li>
+            </ul>
+          </span>
+          <a href="#" title="Lista de deseos"><i class="bi bi-heart"></i></a>
+          <a href="#" class="open-cart-btn position-relative d-none d-lg-inline-block" title="Carrito">
+            <i class="bi bi-bag"></i>
+            <span class="cart-badge cart-count" style="display:none">0</span>
+          </a>
+          <a href="login.html" class="btn-signup nav-link nav-login-link ms-1">Ingresar</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CARRITO OFFCANVAS -->
+  <div class="offcanvas offcanvas-end offcanvas-cart" tabindex="-1" id="cartOffcanvas">
+    <div class="offcanvas-header border-bottom">
+      <h6 class="offcanvas-title fw-semibold">Mi carrito</h6>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartEmpty" class="text-center py-5" style="color:var(--clr-gray-500)">
+        <i class="bi bi-bag" style="font-size:2.5rem;opacity:.3"></i>
+        <p class="mt-3 mb-0" style="font-size:13px">Tu carrito está vacío</p>
+        <a href="shop.html" class="btn btn-sm mt-3" style="background:var(--clr-black);color:#fff;font-size:12px;border-radius:4px" data-bs-dismiss="offcanvas">Ir a la tienda</a>
+      </div>
+      <div id="cartItemsList" class="flex-grow-1"></div>
+      <div id="cartSummary" class="cart-summary" style="display:none">
+        <div style="font-size:12px;color:var(--clr-gray-500);margin-bottom:10px">
+          <div class="d-flex justify-content-between mb-1"><span>Subtotal</span><span id="cartTotal">$0.00</span></div>
+          <div class="d-flex justify-content-between mb-1"><span>Envío</span><span class="text-success">Gratis</span></div>
+        </div>
+        <div class="cart-total"><span>Total</span><span id="cartTotalFinal">$0.00</span></div>
+        <a href="#" class="btn-checkout" onclick="alert('Pago próximamente disponible')">Finalizar compra</a>
+        <button class="btn btn-link w-100 mt-2" style="font-size:12px;color:var(--clr-gray-500)" onclick="clearCart()">
+          <i class="bi bi-trash me-1"></i>Vaciar carrito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO BENTO -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-bento">
+        <div class="hero-cell">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80" alt="Moda masculina">
+        </div>
+        <div class="hero-cell hero-main">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=80" alt="Nueva colección">
+          <div class="hero-overlay">
+            <span class="eyebrow">Nueva Colección</span>
+            <h1>GRAN<br>REMATE</h1>
+            <span class="sub">Temporada 2024</span>
+            <a href="shop.html" class="btn-hero">VER AHORA</a>
+          </div>
+        </div>
+        <div class="hero-cell">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700&q=80" alt="Moda femenina">
+        </div>
+        <div class="hero-cell">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=700&q=80" alt="Accesorios">
+        </div>
+        <div class="hero-cell">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700&q=80" alt="Looks">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTONES FLOTANTES -->
+  <div style="position:fixed;right:20px;bottom:80px;z-index:999;display:flex;flex-direction:column;gap:8px">
+    <a href="#" class="open-cart-btn" style="width:44px;height:44px;background:var(--clr-black);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 12px rgba(0,0,0,.25)">
+      <i class="bi bi-bag"></i>
+    </a>
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="width:44px;height:44px;background:var(--clr-gray-200);color:var(--clr-black);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px">
+      <i class="bi bi-arrow-up"></i>
+    </a>
+  </div>
+
+  <!-- MARCAS -->
+  <section class="brand-strip">
+    <div class="container">
+      <div class="d-flex justify-content-around align-items-center flex-wrap gap-3">
+        <span class="brand-name">CHANEL</span>
+        <span class="brand-name">LOUIS VUITTON</span>
+        <span class="brand-name" style="font-style:italic">PRADA</span>
+        <span class="brand-name">Calvin Klein</span>
+        <span class="brand-name" style="font-weight:900">DENIM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUEVOS INGRESOS -->
+  <section class="py-5">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nuevos Ingresos</h2>
+        <p>Descubrí las últimas tendencias de la temporada. Piezas únicas seleccionadas para vos.</p>
+      </div>
+
+      <div class="category-tabs">
+        <button class="cat-tab" data-cat="men">Hombre</button>
+        <button class="cat-tab active" data-cat="women">Mujer</button>
+        <button class="cat-tab" data-cat="acc">Accesorios mujer</button>
+        <button class="cat-tab" data-cat="menacc">Accesorios hombre</button>
+        <button class="cat-tab" data-cat="sale">Ofertas</button>
+      </div>
+
+      <div class="row g-3" id="homeProductsGrid"></div>
+
+      <div class="text-center mt-4">
+        <a href="shop.html" class="btn-view-more">Ver más</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER PROMOCIONAL -->
+  <section class="py-4">
+    <div class="container">
+      <div class="promo-banner">
+        <div class="row align-items-center g-4">
+          <div class="col-md-6">
+            <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--clr-gray-500);margin-bottom:8px">Tiempo limitado</p>
+            <h2 style="font-family:var(--font-display);font-size:2.2rem;font-weight:600;line-height:1.1;margin-bottom:16px">Liquidación de temporada<br>Hasta <span style="color:var(--clr-accent)">50% OFF</span></h2>
+            <p style="font-size:13px;color:var(--clr-gray-500);margin-bottom:24px">Aprovechá los mejores descuentos de la temporada antes de que se acaben. Nuevos estilos cada semana.</p>
+            <a href="shop.html?sort=sale" class="btn-view-more">Ver ofertas</a>
+          </div>
+          <div class="col-md-6">
+            <div class="row g-2">
+              <div class="col-6">
+                <img src="https://images.unsplash.com/photo-1551537482-f2075a1d41f2?w=500&q=80" alt="Oferta" style="border-radius:8px;width:100%;height:180px;object-fit:cover">
+              </div>
+              <div class="col-6">
+                <img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=500&q=80" alt="Oferta" style="border-radius:8px;width:100%;height:180px;object-fit:cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="py-5" style="border-top:1px solid var(--clr-gray-100)">
+    <div class="container">
+      <div class="row g-3 text-center">
+        <div class="col-6 col-md-3">
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="bi bi-truck"></i></div>
+            <h6>Envío gratis</h6>
+            <p>En compras mayores a $75</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="bi bi-arrow-counterclockwise"></i></div>
+            <h6>Devoluciones fáciles</h6>
+            <p>30 días para devolver</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="bi bi-shield-check"></i></div>
+            <h6>Pago seguro</h6>
+            <p>100% protegido</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="bi bi-headset"></i></div>
+            <h6>Atención 24/7</h6>
+            <p>Soporte dedicado</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="py-5" id="contacto" style="background:var(--clr-gray-50);border-top:1px solid var(--clr-gray-100)">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+
+        <!-- Info -->
+        <div class="col-lg-5">
+          <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--clr-accent);font-weight:600;margin-bottom:8px">Contacto</p>
+          <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:600;line-height:1.2;margin-bottom:16px">¿Tenés alguna consulta?</h2>
+          <p style="font-size:13px;color:var(--clr-gray-500);line-height:1.8;margin-bottom:32px">
+            Estamos para ayudarte. Completá el formulario y nos ponemos en contacto a la brevedad. También podés escribirnos por nuestras redes.
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div class="d-flex align-items-center gap-3">
+              <div style="width:42px;height:42px;background:var(--clr-black);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <i class="bi bi-envelope" style="color:#fff;font-size:16px"></i>
+              </div>
+              <div>
+                <div style="font-size:11px;color:var(--clr-gray-500);text-transform:uppercase;letter-spacing:.08em">Email</div>
+                <div style="font-size:13px;font-weight:500">contacto@styles.com</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div style="width:42px;height:42px;background:var(--clr-black);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <i class="bi bi-telephone" style="color:#fff;font-size:16px"></i>
+              </div>
+              <div>
+                <div style="font-size:11px;color:var(--clr-gray-500);text-transform:uppercase;letter-spacing:.08em">Teléfono</div>
+                <div style="font-size:13px;font-weight:500">+54 261 000-0000</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div style="width:42px;height:42px;background:var(--clr-black);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <i class="bi bi-geo-alt" style="color:#fff;font-size:16px"></i>
+              </div>
+              <div>
+                <div style="font-size:11px;color:var(--clr-gray-500);text-transform:uppercase;letter-spacing:.08em">Ubicación</div>
+                <div style="font-size:13px;font-weight:500">Mendoza, Argentina</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="col-lg-7">
+          <div style="background:#fff;border-radius:12px;padding:36px;border:1px solid var(--clr-gray-100)">
+
+            <div id="contactSuccess" class="alert alert-success mb-4" style="display:none;font-size:13px">
+              <i class="bi bi-check-circle me-2"></i>¡Mensaje enviado! Te responderemos a la brevedad.
+            </div>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" style="font-size:12px;font-weight:500">Nombre *</label>
+                <input type="text" class="form-control" id="contactNombre" placeholder="Tu nombre">
+                <div class="invalid-feedback" style="font-size:11px">El nombre es obligatorio.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" style="font-size:12px;font-weight:500">Apellido *</label>
+                <input type="text" class="form-control" id="contactApellido" placeholder="Tu apellido">
+                <div class="invalid-feedback" style="font-size:11px">El apellido es obligatorio.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" style="font-size:12px;font-weight:500">Email *</label>
+                <input type="email" class="form-control" id="contactEmail" placeholder="tu@email.com">
+                <div class="invalid-feedback" style="font-size:11px">Ingresá un email válido.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" style="font-size:12px;font-weight:500">Teléfono</label>
+                <input type="tel" class="form-control" id="contactTel" placeholder="+54 261 000-0000">
+              </div>
+              <div class="col-12">
+                <label class="form-label" style="font-size:12px;font-weight:500">Asunto *</label>
+                <select class="form-control" id="contactAsunto">
+                  <option value="">Seleccioná un asunto</option>
+                  <option>Consulta sobre un producto</option>
+                  <option>Estado de mi pedido</option>
+                  <option>Devoluciones y cambios</option>
+                  <option>Mayoristas y revendedores</option>
+                  <option>Otro</option>
+                </select>
+                <div class="invalid-feedback" style="font-size:11px">Seleccioná un asunto.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" style="font-size:12px;font-weight:500">Mensaje *</label>
+                <textarea class="form-control" id="contactMensaje" rows="4"
+                  placeholder="Contanos en qué podemos ayudarte..."
+                  style="resize:vertical"></textarea>
+                <div class="invalid-feedback" style="font-size:11px">El mensaje es obligatorio.</div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="contactTerminos">
+                  <label class="form-check-label" for="contactTerminos" style="font-size:12px">
+                    Acepto la <a href="#" style="color:var(--clr-black);font-weight:600">Política de privacidad</a>
+                  </label>
+                  <div id="contactTerminosError" style="font-size:11px;color:var(--clr-accent);display:none;margin-top:3px">
+                    Debés aceptar la política de privacidad.
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 mt-1">
+                <button
+                  class="btn-view-more w-100"
+                  style="padding:12px;font-size:13px"
+                  onclick="handleContactForm()"
+                >
+                  Enviar mensaje <i class="bi bi-send ms-2"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">STYLES</div>
+          <p style="font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;max-width:280px">Moda para todos. Descubrí colecciones únicas que combinan estilo, comodidad y calidad.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#" style="color:rgba(255,255,255,.5);font-size:18px"><i class="bi bi-instagram"></i></a>
+            <a href="#" style="color:rgba(255,255,255,.5);font-size:18px"><i class="bi bi-tiktok"></i></a>
+            <a href="#" style="color:rgba(255,255,255,.5);font-size:18px"><i class="bi bi-pinterest"></i></a>
+            <a href="#" style="color:rgba(255,255,255,.5);font-size:18px"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6>Empresa</h6>
+          <ul>
+            <li><a href="#">Quiénes somos</a></li>
+            <li><a href="#">Trabajá con nosotros</a></li>
+            <li><a href="#">Prensa</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6>Ayuda</h6>
+          <ul>
+            <li><a href="#">Centro de ayuda</a></li>
+            <li><a href="#">Guía de talles</a></li>
+            <li><a href="#">Devoluciones</a></li>
+            <li><a href="#">Seguí tu pedido</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h6>Newsletter</h6>
+          <p style="font-size:12px;color:rgba(255,255,255,.45);margin-bottom:12px">Suscribite y obtené 10% de descuento en tu primera compra.</p>
+          <div class="d-flex">
+            <input class="newsletter-input" type="email" placeholder="tu@email.com">
+            <button class="newsletter-btn">Suscribirse</button>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex justify-content-between align-items-center footer-bottom flex-wrap gap-2">
+        <span>© 2024 STYLES. Todos los derechos reservados.</span>
+        <div class="d-flex gap-3">
+          <a href="#" style="color:rgba(255,255,255,.4);font-size:12px">Privacidad</a>
+          <a href="#" style="color:rgba(255,255,255,.4);font-size:12px">Términos</a>
+          <a href="#" style="color:rgba(255,255,255,.4);font-size:12px">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+    <div id="addedToast" class="toast align-items-center text-bg-dark border-0">
+      <div class="d-flex">
+        <div class="toast-body" style="font-size:13px"><i class="bi bi-check-circle me-2"></i>Producto agregado</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

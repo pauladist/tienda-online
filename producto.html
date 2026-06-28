@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producto — STYLES</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">STYLES</a>
+      <div class="d-flex align-items-center gap-2 d-lg-none">
+        <a href="#" class="open-cart-btn position-relative" style="color:var(--clr-black);font-size:18px">
+          <i class="bi bi-bag"></i>
+          <span class="cart-badge cart-count" style="display:none">0</span>
+        </a>
+        <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link  active" href="shop.html">Tienda</a></li>
+        </ul>
+        <div class="navbar-icons d-flex align-items-center flex-wrap gap-1 mt-2 mt-lg-0">
+          <a href="shop.html" title="Buscar"><i class="bi bi-search"></i></a>
+          <a href="login.html" title="Mi cuenta" class="nav-login-link"><i class="bi bi-person"></i></a>
+          <span class="nav-user-menu" style="display:none">
+            <a href="#" title="Mi cuenta" data-bs-toggle="dropdown"><i class="bi bi-person-fill"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm" style="font-size:12px;min-width:180px">
+              <li><span class="dropdown-item-text user-name-label fw-semibold" style="font-size:13px"></span></li>
+              <li><hr class="dropdown-divider my-1"></li>
+              <li><a class="dropdown-item" href="#">Mis pedidos</a></li>
+              <li><a class="dropdown-item" href="dashboard.html">Panel de administración</a></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logoutUser()">Cerrar sesión</a></li>
+            </ul>
+          </span>
+          <a href="#" title="Lista de deseos"><i class="bi bi-heart"></i></a>
+          <a href="#" class="open-cart-btn position-relative d-none d-lg-inline-block" title="Carrito">
+            <i class="bi bi-bag"></i>
+            <span class="cart-badge cart-count" style="display:none">0</span>
+          </a>
+          <a href="login.html" class="btn-signup nav-link nav-login-link ms-1">Ingresar</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CARRITO OFFCANVAS -->
+  <div class="offcanvas offcanvas-end offcanvas-cart" tabindex="-1" id="cartOffcanvas">
+    <div class="offcanvas-header border-bottom">
+      <h6 class="offcanvas-title fw-semibold">Mi carrito</h6>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartEmpty" class="text-center py-5" style="color:var(--clr-gray-500)">
+        <i class="bi bi-bag" style="font-size:2.5rem;opacity:.3"></i>
+        <p class="mt-3 mb-0" style="font-size:13px">Tu carrito está vacío</p>
+        <a href="shop.html" class="btn btn-sm mt-3" style="background:var(--clr-black);color:#fff;font-size:12px;border-radius:4px" data-bs-dismiss="offcanvas">Ir a la tienda</a>
+      </div>
+      <div id="cartItemsList" class="flex-grow-1"></div>
+      <div id="cartSummary" class="cart-summary" style="display:none">
+        <div style="font-size:12px;color:var(--clr-gray-500);margin-bottom:10px">
+          <div class="d-flex justify-content-between mb-1"><span>Subtotal</span><span id="cartTotal">$0.00</span></div>
+          <div class="d-flex justify-content-between mb-1"><span>Envío</span><span class="text-success">Gratis</span></div>
+        </div>
+        <div class="cart-total"><span>Total</span><span id="cartTotalFinal">$0.00</span></div>
+        <a href="#" class="btn-checkout" onclick="alert('Pago próximamente disponible')">Finalizar compra</a>
+        <button class="btn btn-link w-100 mt-2" style="font-size:12px;color:var(--clr-gray-500)" onclick="clearCart()">
+          <i class="bi bi-trash me-1"></i>Vaciar carrito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="container py-3">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" style="font-size:12px">
+        <li class="breadcrumb-item"><a href="index.html" style="color:var(--clr-gray-500)">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="shop.html" style="color:var(--clr-gray-500)">Tienda</a></li>
+        <li class="breadcrumb-item active" id="breadcrumbProduct">Producto</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- DETALLE DEL PRODUCTO -->
+  <section class="product-detail">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+
+        <!-- GALERÍA -->
+        <div class="col-lg-7">
+          <div class="d-flex gap-3">
+            <div class="thumb-gallery d-none d-md-flex" id="thumbGalleryDesktop"></div>
+            <div class="main-product-img flex-grow-1">
+              <img id="mainProductImg" src="https://images.unsplash.com/photo-1551537482-f2075a1d41f2?w=800&q=80" alt="Producto">
+            </div>
+          </div>
+          <!-- Thumbnails mobile -->
+          <div class="d-flex d-md-none gap-2 mt-3 overflow-auto pb-1" id="thumbGalleryMobile"></div>
+        </div>
+
+        <!-- INFO -->
+        <div class="col-lg-5">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <p style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--clr-gray-500);margin-bottom:4px" id="productBrandLabel"></p>
+              <h1 class="product-detail-title" id="productTitle">Cargando...</h1>
+            </div>
+            <button class="btn-wishlist-detail ms-3 flex-shrink-0" id="wishlistBtn" onclick="toggleWishlistDetail()">
+              <i class="bi bi-heart"></i>
+            </button>
+          </div>
+
+          <!-- Rating -->
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="stars" id="productStars">★★★★☆</span>
+            <span class="review-count" id="productReviews">(0)</span>
+          </div>
+
+          <!-- Precio -->
+          <div class="detail-price">
+            <span class="detail-price-current" id="productPrice">$0.00</span>
+            <span class="detail-price-old" id="productOldPrice"></span>
+            <span class="badge-detail-sale" id="productDiscount" style="display:none"></span>
+          </div>
+
+          <!-- Urgencia -->
+          <div class="urgency-bar">
+            <i class="bi bi-people-fill" style="color:var(--clr-accent)"></i>
+            <span>48 personas están viendo esto ahora</span>
+            <div class="countdown ms-auto">
+              <span class="countdown-unit" id="cdHours">00</span>
+              <span style="font-weight:700;line-height:1.8">:</span>
+              <span class="countdown-unit" id="cdMins">28</span>
+              <span style="font-weight:700;line-height:1.8">:</span>
+              <span class="countdown-unit" id="cdSecs">47</span>
+            </div>
+          </div>
+
+          <!-- Stock -->
+          <p style="font-size:12px;color:var(--clr-gray-500);margin-bottom:8px">
+            Solo <strong style="color:var(--clr-black)">9 unidades</strong> disponibles
+          </p>
+          <div style="height:4px;background:var(--clr-gray-100);border-radius:2px;margin-bottom:20px">
+            <div style="height:100%;width:30%;background:var(--clr-accent);border-radius:2px"></div>
+          </div>
+
+          <!-- Talle -->
+          <div class="size-selector">
+            <label>Talle <a href="#" style="font-size:11px;color:var(--clr-gray-500);margin-left:8px">Guía de talles</a></label>
+            <div id="sizeOptions"></div>
+          </div>
+
+          <!-- Color -->
+          <div class="color-selector">
+            <label>Color</label>
+            <div id="colorOptions"></div>
+          </div>
+
+          <!-- Cantidad + Agregar al carrito -->
+          <div class="d-flex gap-2 mb-4">
+            <div class="qty-selector">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <span class="qty-display" id="qtyDisplay">1</span>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <button class="btn-add-to-cart flex-grow-1" onclick="handleAddToCart()">Agregar al carrito</button>
+            <button class="btn-wishlist-detail" onclick="toggleWishlistDetail()"><i class="bi bi-heart"></i></button>
+          </div>
+
+          <!-- Links de acción -->
+          <div class="d-flex gap-4 mb-4" style="font-size:12px;color:var(--clr-gray-500)">
+            <a href="#" style="color:var(--clr-gray-500)"><i class="bi bi-arrow-left-right me-1"></i>Comparar</a>
+            <a href="#" style="color:var(--clr-gray-500)"><i class="bi bi-question-circle me-1"></i>Hacer una pregunta</a>
+            <a href="#" style="color:var(--clr-gray-500)"><i class="bi bi-share me-1"></i>Compartir</a>
+          </div>
+
+          <!-- Info de envío -->
+          <div class="product-meta-info">
+            <span><i class="bi bi-truck"></i>Entrega estimada: 5 a 7 días hábiles</span>
+            <span><i class="bi bi-arrow-counterclockwise"></i>Envío y devoluciones gratis en compras mayores a $75</span>
+          </div>
+
+          <!-- Pago seguro -->
+          <div class="mt-3">
+            <span style="font-size:10px;color:var(--clr-gray-500)">Compra 100% segura y protegida</span>
+          </div>
+          <!-- Logos de métodos de pago 
+          <div class="d-flex gap-2 mt-2 flex-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/100px-Mastercard-logo.svg.png" height="20" alt="Mastercard" style="opacity:.5">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/100px-Visa_Inc._logo.svg.png" height="20" alt="Visa" style="opacity:.5">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/100px-PayPal.svg.png" height="20" alt="PayPal" style="opacity:.5">
+          </div> -->
+        </div>
+      </div>
+
+      <!-- TABS: Descripción / Reseñas / Envío -->
+      <div class="mt-5">
+        <ul class="nav" style="border-bottom:2px solid var(--clr-gray-100);margin-bottom:28px">
+          <li class="nav-item">
+            <button class="nav-link active px-0 me-5" style="font-size:13px;font-weight:600;color:var(--clr-black);border:none;border-bottom:2px solid var(--clr-black);margin-bottom:-2px;background:none" data-bs-toggle="tab" data-bs-target="#tabDesc">Descripción</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link px-0 me-5" style="font-size:13px;font-weight:500;color:var(--clr-gray-500);border:none;background:none" data-bs-toggle="tab" data-bs-target="#tabReviews">Reseñas (8)</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link px-0" style="font-size:13px;font-weight:500;color:var(--clr-gray-500);border:none;background:none" data-bs-toggle="tab" data-bs-target="#tabShipping">Envío y devoluciones</button>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tabDesc">
+            <div class="row">
+              <div class="col-md-8">
+                <p style="font-size:14px;color:var(--clr-gray-500);line-height:1.8" id="productDescription">Cargando descripción...</p>
+                <ul style="font-size:13px;color:var(--clr-gray-500);line-height:2;padding-left:20px">
+                  <li>Material de alta calidad</li>
+                  <li>Diseño moderno y versátil</li>
+                  <li>Lavado a máquina en frío</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="tabReviews">
+            <div class="row g-3">
+              <div class="col-md-6" style="border-bottom:1px solid var(--clr-gray-100);padding-bottom:16px">
+                <div class="d-flex gap-3">
+                  <div style="width:36px;height:36px;border-radius:50%;background:var(--clr-gray-100);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0">J</div>
+                  <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <span style="font-size:13px;font-weight:600">Jana M.</span>
+                      <span class="stars" style="font-size:11px">★★★★★</span>
+                    </div>
+                    <p style="font-size:13px;color:var(--clr-gray-500);margin:0">Me encantó la calidad. El talle es perfecto y el diseño es hermoso. Lo recomiendo totalmente.</p>
+                    <span style="font-size:11px;color:var(--clr-gray-500)">Hace 2 semanas</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6" style="border-bottom:1px solid var(--clr-gray-100);padding-bottom:16px">
+                <div class="d-flex gap-3">
+                  <div style="width:36px;height:36px;border-radius:50%;background:var(--clr-gray-100);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0">A</div>
+                  <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <span style="font-size:13px;font-weight:600">Alex K.</span>
+                      <span class="stars" style="font-size:11px">★★★★☆</span>
+                    </div>
+                    <p style="font-size:13px;color:var(--clr-gray-500);margin:0">Muy cómodo y de buena calidad. Pedí un talle más grande como sugieren y quedó perfecto.</p>
+                    <span style="font-size:11px;color:var(--clr-gray-500)">Hace 1 mes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="tabShipping">
+            <div class="row">
+              <div class="col-md-8">
+                <h6 style="font-weight:600;font-size:14px;margin-bottom:12px">Información de envío</h6>
+                <p style="font-size:13px;color:var(--clr-gray-500);line-height:1.8">Envío estándar gratuito en compras mayores a $75. Entrega estimada de 5 a 7 días hábiles. Envío express disponible con costo adicional.</p>
+                <h6 style="font-weight:600;font-size:14px;margin-top:20px;margin-bottom:12px">Política de devoluciones</h6>
+                <p style="font-size:13px;color:var(--clr-gray-500);line-height:1.8">Aceptamos devoluciones dentro de los 30 días de la compra. Los artículos deben estar en condición original con etiquetas. Etiqueta de devolución incluida sin costo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTOS RELACIONADOS -->
+      <div class="mt-5 pt-3" style="border-top:1px solid var(--clr-gray-100)">
+        <h4 style="font-family:var(--font-display);font-size:1.4rem;font-weight:600;margin-bottom:24px">También te puede gustar</h4>
+        <div class="row g-3" id="relatedProductsGrid"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">STYLES</div>
+          <p style="font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;max-width:280px">Moda para todos. Descubrí colecciones únicas que combinan estilo, comodidad y calidad.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#" style="color:rgba(255,255,255,.5);font-size:18px"><i class="bi bi-instagram"></i></a>
+            <a href="#" style="color:rgba(255,255,255,.5);font-size:18px"><i class="bi bi-tiktok"></i></a>
+            <a href="#" style="color:rgba(255,255,255,.5);font-size:18px"><i class="bi bi-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6>Empresa</h6>
+          <ul><li><a href="#">Quiénes somos</a></li><li><a href="#">Trabajá con nosotros</a></li><li><a href="#">Blog</a></li></ul>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6>Ayuda</h6>
+          <ul><li><a href="#">Centro de ayuda</a></li><li><a href="#">Guía de talles</a></li><li><a href="#">Devoluciones</a></li></ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h6>Newsletter</h6>
+          <p style="font-size:12px;color:rgba(255,255,255,.45);margin-bottom:12px">Suscribite y obtené 10% de descuento.</p>
+          <div class="d-flex"><input class="newsletter-input" type="email" placeholder="tu@email.com"><button class="newsletter-btn">Suscribirse</button></div>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="footer-bottom">© 2024 STYLES. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+    <div id="addedToast" class="toast align-items-center text-bg-dark border-0">
+      <div class="d-flex">
+        <div class="toast-body" style="font-size:13px"><i class="bi bi-check-circle me-2"></i>Producto agregado</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
